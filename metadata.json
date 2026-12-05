@@ -1,0 +1,8 @@
+{
+  "name": "CommuteFlow",
+  "description": "Pune student & commuter mobility co-pilot balancing multi-leg transit routes, hub crowd bottlenecks, and One Pune Vidyarthi Pass budgets with Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

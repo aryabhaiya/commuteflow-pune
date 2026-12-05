@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Default: Pune Saffron & Obsidian */
+  --cf-bg: #0B0D10;
+  --cf-surface: #14171D;
+  --cf-surface-elevated: #1A1E26;
+  --cf-text: #F8FAFC;
+  --cf-text-muted: #94A3B8;
+  --cf-border: rgba(255, 255, 255, 0.09);
+  --cf-border-glow: rgba(255, 107, 0, 0.32);
+
+  --cf-accent: #FF6B00;
+  --cf-accent-hover: #F97316;
+  --cf-accent-contrast: #0B0D10;
+  --cf-accent-soft: rgba(255, 107, 0, 0.14);
+
+  /* Pune Metro Official Line Accents */
+  --cf-aqua: #06B6D4;
+  --cf-purple: #A855F7;
+  --cf-amber: #F59E0B;
+}
+
+html[data-theme='metro-aqua'] {
+  --cf-bg: #070C14;
+  --cf-surface: #0E1624;
+  --cf-surface-elevated: #152033;
+  --cf-text: #F0F9FF;
+  --cf-text-muted: #94A3B8;
+  --cf-border: rgba(56, 189, 248, 0.12);
+  --cf-border-glow: rgba(6, 182, 212, 0.36);
+
+  --cf-accent: #06B6D4;
+  --cf-accent-hover: #22D3EE;
+  --cf-accent-contrast: #070C14;
+  --cf-accent-soft: rgba(6, 182, 212, 0.14);
+}
+
+html[data-theme='daylight-crisp'] {
+  --cf-bg: #F4F5F7;
+  --cf-surface: #FFFFFF;
+  --cf-surface-elevated: #F8FAFC;
+  --cf-text: #0F172A;
+  --cf-text-muted: #475569;
+  --cf-border: rgba(15, 23, 42, 0.1);
+  --cf-border-glow: rgba(234, 88, 12, 0.28);
+
+  --cf-accent: #EA580C;
+  --cf-accent-hover: #FF6B00;
+  --cf-accent-contrast: #FFFFFF;
+  --cf-accent-soft: rgba(234, 88, 12, 0.1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--cf-bg);
+    color: var(--cf-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cf-bg);
+    color: var(--cf-text);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bento-card {
+  background-color: var(--cf-surface);
+  border: 1px solid var(--cf-border);
+  box-shadow: 0 0 0 1px transparent, 0 8px 30px -12px rgba(0, 0, 0, 0.35);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme='daylight-crisp'] .bento-card {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+}
+
+.bento-card-glow {
+  border-color: var(--cf-border-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
